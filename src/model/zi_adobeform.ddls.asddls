@@ -1,12 +1,19 @@
-@EndUserText.label: 'Adobe Form Information'
 @AccessControl.authorizationCheck: #CHECK
+
+@EndUserText.label: 'Adobe Form Information'
+
 @VDM.viewType: #COMPOSITE
 
 define view entity ZI_AdobeForm
   as select from ZI_AdobeFormText       as Text
 
-    inner join   ZI_AdobeFormDefinition as Definition on  Text.FormName    = Definition.FormName
-                                                      and Text.ObjectState = Definition.ObjectState
+    inner join   ZI_AdobeFormDefinition as Definition
+      on  Text.FormName    = Definition.FormName
+      and Text.ObjectState = Definition.ObjectState
+
+  association [0..1] to ZI_AdobeFormInterface as _Interface
+    on  $projection.InterfaceName = _Interface.InterfaceName
+    and $projection.ObjectState   = _Interface.ObjectState
 
 {
   key Text.FormName,
@@ -22,13 +29,18 @@ define view entity ZI_AdobeForm
       Definition.InterfaceName,
       Definition.DataProvider,
       Definition.FragmentType,
+
       Definition.CreatedBy,
       Definition.CreationDate,
       Definition.CreationTime,
+
       Definition.LastChangedBy,
       Definition.LastChangeDate,
-      Definition.LastChangeTime
+      Definition.LastChangeTime,
+
+      /* Associations */
+      _Interface
 }
-where
-      Text.ObjectState = 'A'
+
+where Text.ObjectState = 'A'
   and Text.Language    = $session.system_language
