@@ -1,7 +1,6 @@
-@AccessControl.authorizationCheck: #CHECK
 
 @EndUserText.label: 'Adobe Form Interface'
-
+@AccessControl.authorizationCheck: #CHECK
 @VDM.viewType: #BASIC
 
 define view entity ZI_AdobeFormInterface
@@ -10,6 +9,11 @@ define view entity ZI_AdobeFormInterface
   association [0..*] to ZI_AdobeFormInterfaceText as _Text
     on  $projection.InterfaceName = _Text.InterfaceName
     and $projection.ObjectState   = _Text.ObjectState
+
+  association [0..1] to ZI_AdobeFormRepository as _Repository
+    on  $projection.InterfaceName = _Repository.ObjectName
+    and _Repository.ProgramID      = 'R3TR'
+    and _Repository.ObjectType     = 'SFPI'
 
 {
   key Interface.name           as InterfaceName,
@@ -29,21 +33,13 @@ define view entity ZI_AdobeFormInterface
       Interface.lastdate       as LastChangeDate,
       Interface.lasttime       as LastChangeTime,
 
-      case Interface.interface_type
-
-      when ' '
-      then 'ABAP Dictionary-Based Interface'
-
-      when 'S'
-      then 'Smart Forms-Compatible Interface'
-
-      when 'X'
-      then 'XML Schema-Based Interface'
-
-      else 'Unknown'
-
-      end                      as InterfaceTypeText,
+      /* Repository Information */
+      _Repository.PackageName,
+      _Repository.OriginalSystem,
+      _Repository.OriginalLanguage,
+      _Repository.Author,
 
       /* Associations */
-      _Text
+      _Text,
+      _Repository
 }
