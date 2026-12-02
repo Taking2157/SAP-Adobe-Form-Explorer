@@ -21,15 +21,19 @@ define view entity ZI_AdobeForm
     and _Repository.ProgramID  = 'R3TR'
     and _Repository.ObjectType = 'SFPF'
 
+  association [0..1] to ZI_AdobeFormLayout     as _Layout
+    on  $projection.FormName    = _Layout.FormName
+    and $projection.ObjectState = _Layout.ObjectState
+
 {
+      /* Key Fields */
   key Text.FormName,
   key Text.ObjectState,
   key Text.Language,
   key Text.TextID,
 
+      /* Form Information */
       Text.FormText,
-
-      /* Form Definition */
       Definition.FormType,
       Definition.FormUUID,
       Definition.SourceFormUUID,
@@ -41,7 +45,6 @@ define view entity ZI_AdobeForm
       Definition.CreatedBy,
       Definition.CreationDate,
       Definition.CreationTime,
-
       Definition.LastChangedBy,
       Definition.LastChangeDate,
       Definition.LastChangeTime,
@@ -54,7 +57,8 @@ define view entity ZI_AdobeForm
 
       /* Associations */
       _Interface,
-      _Repository
+      _Repository,
+      _Layout
 }
 
 where Text.ObjectState = 'A'
