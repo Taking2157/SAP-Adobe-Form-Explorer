@@ -1,4 +1,3 @@
-
 @AccessControl.authorizationCheck: #CHECK
 
 @EndUserText.label: 'Adobe Form Layout Information'

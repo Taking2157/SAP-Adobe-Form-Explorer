@@ -1,0 +1,11 @@
+@EndUserText.label: 'Adobe Form Interface Text'
+@MappingRole: true
+define role ZI_ADOBEFORMINTERFACETEXT {
+    grant select on ZI_ADOBEFORMINTERFACETEXT
+    where ( ) =
+      aspect pfcg_auth(
+        Z_ADB_FORM,
+        ACTVT = '03'
+      );
+                        
+}

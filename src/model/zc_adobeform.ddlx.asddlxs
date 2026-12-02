@@ -1,0 +1,117 @@
+
+@Metadata.layer: #CUSTOMER
+
+@UI.headerInfo: { typeName: 'Adobe Form',
+                  typeNamePlural: 'Adobe Forms',
+                  title: { type: #STANDARD, value: 'FormName' },
+                  description.value: 'FormText' }
+
+annotate entity ZC_AdobeForm with
+
+{
+  @EndUserText.label: 'Adobe Form'
+  @UI.facet: [ { id: 'GeneralInformation',
+                 purpose: #STANDARD,
+                 type: #IDENTIFICATION_REFERENCE,
+                 label: 'General Information',
+                 position: 10 },
+               { id: 'RepositoryInformation',
+                 purpose: #STANDARD,
+                 type: #FIELDGROUP_REFERENCE,
+                 targetQualifier: 'Repository',
+                 label: 'Repository Information',
+                 position: 20 },
+               { id: 'AdministrativeInformation',
+                 purpose: #STANDARD,
+                 type: #FIELDGROUP_REFERENCE,
+                 targetQualifier: 'Administration',
+                 label: 'Administrative Information',
+                 position: 30 } ]
+  @UI.identification: [ { position: 10 } ]
+  @UI.lineItem: [ { position: 10, importance: #HIGH } ]
+  @UI.selectionField: [ { position: 10 } ]
+  FormName;
+
+  @EndUserText.label: 'Description'
+  @UI.identification: [ { position: 20 } ]
+  @UI.lineItem: [ { position: 20, importance: #HIGH } ]
+  FormText;
+
+  @EndUserText.label: 'Form Interface'
+  @UI.identification: [ { position: 30 } ]
+  @UI.lineItem: [ { position: 30, importance: #HIGH } ]
+  @UI.selectionField: [ { position: 20 } ]
+  InterfaceName;
+
+  @EndUserText.label: 'Package'
+  @UI.fieldGroup: [ { qualifier: 'Repository', position: 10 } ]
+  @UI.lineItem: [ { position: 40, importance: #HIGH } ]
+  @UI.selectionField: [ { position: 30 } ]
+  PackageName;
+
+  @EndUserText.label: 'Object State'
+  @UI.identification: [ { position: 40 } ]
+  ObjectState;
+
+  @EndUserText.label: 'Form Type'
+  @UI.identification: [ { position: 50 } ]
+  FormType;
+
+  @EndUserText.label: 'Data Provider'
+  @UI.identification: [ { position: 60 } ]
+  DataProvider;
+
+  @EndUserText.label: 'Fragment Type'
+  @UI.identification: [ { position: 70 } ]
+  FragmentType;
+
+  @EndUserText.label: 'Original System'
+  @UI.fieldGroup: [ { qualifier: 'Repository', position: 20 } ]
+  OriginalSystem;
+
+  @EndUserText.label: 'Original Language'
+  @UI.fieldGroup: [ { qualifier: 'Repository', position: 30 } ]
+  OriginalLanguage;
+
+  @EndUserText.label: 'Author'
+  @UI.fieldGroup: [ { qualifier: 'Repository', position: 40 } ]
+  Author;
+
+  @EndUserText.label: 'Created By'
+  @UI.fieldGroup: [ { qualifier: 'Administration', position: 10 } ]
+  CreatedBy;
+
+  @EndUserText.label: 'Creation Date'
+  @UI.fieldGroup: [ { qualifier: 'Administration', position: 20 } ]
+  CreationDate;
+
+  @EndUserText.label: 'Creation Time'
+  @UI.fieldGroup: [ { qualifier: 'Administration', position: 30 } ]
+  CreationTime;
+
+  @EndUserText.label: 'Last Changed By'
+  @UI.fieldGroup: [ { qualifier: 'Administration', position: 40 } ]
+  @UI.lineItem: [ { position: 50 } ]
+  LastChangedBy;
+
+  @EndUserText.label: 'Last Change Date'
+  @UI.fieldGroup: [ { qualifier: 'Administration', position: 50 } ]
+  @UI.lineItem: [ { position: 60 } ]
+  LastChangeDate;
+
+  @EndUserText.label: 'Last Change Time'
+  @UI.fieldGroup: [ { qualifier: 'Administration', position: 60 } ]
+  LastChangeTime;
+
+  @UI.hidden: true
+  FormUUID;
+
+  @UI.hidden: true
+  SourceFormUUID;
+
+  @UI.hidden: true
+  Language;
+
+  @UI.hidden: true
+  TextID;
+}

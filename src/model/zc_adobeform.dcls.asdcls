@@ -1,0 +1,13 @@
+@EndUserText.label: 'Adobe Form Explorer Access Control'
+@MappingRole: true
+
+define role ZC_ADOBEFORM {
+
+  grant select on ZC_AdobeForm
+    where ( ) =
+      aspect pfcg_auth(
+        Z_ADB_FORM,
+        ACTVT = '03'
+      );
+
+}

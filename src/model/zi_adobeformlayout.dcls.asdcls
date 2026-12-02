@@ -1,0 +1,10 @@
+@EndUserText.label: 'Adobe Form Layout Information'
+@MappingRole: true
+define role ZI_ADOBEFORMLAYOUT {
+    grant select on ZI_ADOBEFORMLAYOUT
+    where ( ) =
+      aspect pfcg_auth(
+        Z_ADB_FORM,
+        ACTVT = '03'
+      );                  
+}

@@ -1,0 +1,8 @@
+@EndUserText.label: 'Adobe Form Explorer Web API'
+define service ZAPI_ADOBE_FORM {
+  expose ZC_AdobeForm as AdobeForms;
+  expose ZI_AdobeFormInterface as FormInterfaces;
+  expose ZI_AdobeFormInterfaceText as FormInterfaceTexts;
+  expose ZI_AdobeFormRepository as FormRepositories;
+  expose ZI_AdobeFormLayout as FormLayouts;
+}
