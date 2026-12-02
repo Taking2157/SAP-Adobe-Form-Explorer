@@ -1,3 +1,4 @@
+
 @AccessControl.authorizationCheck: #CHECK
 
 @EndUserText.label: 'Adobe Form Information'
@@ -11,9 +12,14 @@ define view entity ZI_AdobeForm
       on  Text.FormName    = Definition.FormName
       and Text.ObjectState = Definition.ObjectState
 
-  association [0..1] to ZI_AdobeFormInterface as _Interface
+  association [0..1] to ZI_AdobeFormInterface  as _Interface
     on  $projection.InterfaceName = _Interface.InterfaceName
     and $projection.ObjectState   = _Interface.ObjectState
+
+  association [0..1] to ZI_AdobeFormRepository as _Repository
+    on  $projection.FormName   = _Repository.ObjectName
+    and _Repository.ProgramID  = 'R3TR'
+    and _Repository.ObjectType = 'SFPF'
 
 {
   key Text.FormName,
@@ -23,6 +29,7 @@ define view entity ZI_AdobeForm
 
       Text.FormText,
 
+      /* Form Definition */
       Definition.FormType,
       Definition.FormUUID,
       Definition.SourceFormUUID,
@@ -30,6 +37,7 @@ define view entity ZI_AdobeForm
       Definition.DataProvider,
       Definition.FragmentType,
 
+      /* Administrative Information */
       Definition.CreatedBy,
       Definition.CreationDate,
       Definition.CreationTime,
@@ -38,8 +46,15 @@ define view entity ZI_AdobeForm
       Definition.LastChangeDate,
       Definition.LastChangeTime,
 
+      /* Repository Information */
+      _Repository.PackageName,
+      _Repository.OriginalSystem,
+      _Repository.OriginalLanguage,
+      _Repository.Author,
+
       /* Associations */
-      _Interface
+      _Interface,
+      _Repository
 }
 
 where Text.ObjectState = 'A'
