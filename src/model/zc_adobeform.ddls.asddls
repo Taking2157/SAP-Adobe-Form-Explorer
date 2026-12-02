@@ -1,4 +1,3 @@
-
 @AccessControl.authorizationCheck: #CHECK
 
 @EndUserText.label: 'Adobe Form Explorer'
@@ -16,9 +15,9 @@ define view entity ZC_AdobeForm
       @Search.defaultSearchElement: true
   key FormName,
 
-  key ObjectState,
-  key Language,
-  key TextID,
+      ObjectState,
+      Language,
+      TextID,
 
       @Search.defaultSearchElement: true
       FormText,

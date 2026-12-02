@@ -11,7 +11,7 @@ define view entity ZI_AdobeFormInterfaceText
       @Semantics.language: true
   key language as Language,
 
-  key id       as TextID,
+  key cast( id as abap.char(32) ) as TextID,
 
       @Semantics.text: true
       text     as InterfaceText

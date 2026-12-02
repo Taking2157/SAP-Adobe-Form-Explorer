@@ -1,4 +1,3 @@
-
 @AccessControl.authorizationCheck: #CHECK
 
 @EndUserText.label: 'Adobe Form Information'
@@ -28,9 +27,10 @@ define view entity ZI_AdobeForm
 {
       /* Key Fields */
   key Text.FormName,
-  key Text.ObjectState,
-  key Text.Language,
-  key Text.TextID,
+
+      Text.ObjectState,
+      Text.Language,
+      Text.TextID,
 
       /* Form Information */
       Text.FormText,
@@ -63,3 +63,4 @@ define view entity ZI_AdobeForm
 
 where Text.ObjectState = 'A'
   and Text.Language    = $session.system_language
+  and Text.TextID      = ' '

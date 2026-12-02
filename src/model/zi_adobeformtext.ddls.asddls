@@ -5,16 +5,16 @@
 define view entity ZI_AdobeFormText
   as select from fpcontextt
 {
-  key name     as FormName,
-  key state    as ObjectState,
+  key name                        as FormName,
+  key state                       as ObjectState,
 
       @Semantics.language: true
-  key language as Language,
+  key language                    as Language,
 
-  key id       as TextID,
+  key cast( id as abap.char(32) ) as TextID,
 
       @Semantics.text: true
-      text     as FormText
+      text                        as FormText
 }
 where
      name like 'Z%'

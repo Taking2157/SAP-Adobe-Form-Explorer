@@ -9,8 +9,8 @@ define view entity ZI_AdobeFormDefinition
   key state        as ObjectState,
 
       type         as FormType,
-      guid         as FormUUID,
-      source_guid  as SourceFormUUID,
+      cast( guid as abap.char(32) )        as FormUUID,
+cast( source_guid as abap.char(32) ) as SourceFormUUID,
       interface    as InterfaceName,
       dataprovider as DataProvider,
       frtype       as FragmentType,
