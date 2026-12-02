@@ -1,0 +1,31 @@
+@EndUserText.label: 'Adobe Form Interface'
+@AccessControl.authorizationCheck: #CHECK
+@VDM.viewType: #BASIC
+
+define view entity ZI_AdobeFormInterface
+  as select from fpinterface as Interface
+
+  association [0..*] to ZI_AdobeFormInterfaceText as _Text on  $projection.InterfaceName = _Text.InterfaceName
+                                                           and $projection.ObjectState   = _Text.ObjectState
+
+{
+  key Interface.name           as InterfaceName,
+  key Interface.state          as ObjectState,
+
+      Interface.interface_type as InterfaceType,
+
+      @Semantics.user.createdBy: true
+      Interface.firstuser      as CreatedBy,
+
+      Interface.firstdate      as CreationDate,
+      Interface.firsttime      as CreationTime,
+
+      @Semantics.user.lastChangedBy: true
+      Interface.lastuser       as LastChangedBy,
+
+      Interface.lastdate       as LastChangeDate,
+      Interface.lasttime       as LastChangeTime,
+
+      /* Associations */
+      _Text
+}
